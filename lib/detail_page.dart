@@ -171,4 +171,26 @@ class _DetailPageState extends State<DetailPage> {
       ),
     );
   }
+
+  Widget _typesTab(Pokemon pokemon) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 24),
+      child: Center(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+          decoration: BoxDecoration(
+            color: Colors.green.shade200,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Text(
+            pokemon.type,
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
