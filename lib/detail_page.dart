@@ -122,4 +122,43 @@ class _DetailPageState extends State<DetailPage> {
       ],
     );
   }
+
+  Widget _formsTab(Pokemon pokemon) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 16),
+        SizedBox(
+          height: 90,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: 3,
+            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            itemBuilder: (_, __) {
+              return Container(
+                width: 90,
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Image.network(pokemon.imageUrl),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 16),
+        const Text(
+          'Mega Evolution',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 8),
+        const Text(
+          'In order to support its flower, which has grown larger due to Mega Evolution, '
+          'its back and legs have become stronger.',
+          style: TextStyle(color: Colors.grey),
+        ),
+      ],
+    );
+  }
 }
