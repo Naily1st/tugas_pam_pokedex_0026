@@ -234,3 +234,33 @@ class _DetailPageState extends State<DetailPage> {
   }
 }
 
+class _StatRow extends StatelessWidget {
+  final String label;
+  final int value;
+  final int max;
+
+  const _StatRow({
+    required this.label,
+    required this.value,
+    required this.max,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        children: [
+          SizedBox(width: 40, child: Text(label)),
+          Expanded(
+            child: LinearProgressIndicator(
+              value: value / max,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(value.toString()),
+        ],
+      ),
+    );
+  }
+}
