@@ -89,4 +89,24 @@ class _DetailPageState extends State<DetailPage> {
     );
   }
 
- 
+  Widget _tabMenu() {
+    final tabs = ['Forms', 'Detail', 'Types', 'Stats', 'Weak'];
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: List.generate(tabs.length, (index) {
+        final isActive = selectedTab == index;
+        return GestureDetector(
+          onTap: () => setState(() => selectedTab = index),
+          child: Text(
+            tabs[index],
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: isActive ? Colors.black : Colors.grey,
+            ),
+          ),
+        );
+      }),
+    );
+  }
+}
