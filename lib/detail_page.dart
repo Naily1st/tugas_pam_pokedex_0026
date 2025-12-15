@@ -161,4 +161,14 @@ class _DetailPageState extends State<DetailPage> {
       ],
     );
   }
+
+  Widget _detailTab(Pokemon pokemon) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Text(
+        '${pokemon.name} is a ${pokemon.type}-type Pokémon.',
+        style: const TextStyle(color: Colors.grey),
+      ),
+    );
+  }
 }
