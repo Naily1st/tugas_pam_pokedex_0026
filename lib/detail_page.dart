@@ -39,5 +39,54 @@ class _DetailPageState extends State<DetailPage> {
       ),
     );
   }
-}
+
+  Widget _header(Pokemon pokemon) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        IconButton(
+          icon: const Icon(Icons.arrow_back, size: 28),
+          onPressed: () => Navigator.pop(context),
+        ),
+        Column(
+          children: [
+            Text(
+              pokemon.name,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF2E3A59),
+              ),
+            ),
+            Text(
+              '#${pokemon.id.toString().padLeft(3, '0')}',
+              style: const TextStyle(color: Colors.grey),
+            ),
+          ],
+        ),
+        const SizedBox(width: 40),
+      ],
+    );
+  }
+
+  Widget _pokemonImageCard(Pokemon pokemon) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: const Color(0xFFCFE6E3),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: AspectRatio(
+        aspectRatio: 1,
+        child: Center(
+          child: PokemonCardWidget(
+            imageUrl: pokemon.imageUrl,
+            type: pokemon.type,
+            showType: false,
+          ),
+        ),
+      ),
+    );
+  }
+
  
