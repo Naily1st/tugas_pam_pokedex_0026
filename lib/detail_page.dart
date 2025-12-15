@@ -109,4 +109,17 @@ class _DetailPageState extends State<DetailPage> {
       }),
     );
   }
+
+  Widget _tabContent(Pokemon pokemon) {
+    return IndexedStack(
+      index: selectedTab,
+      children: [
+        _formsTab(pokemon),
+        _detailTab(pokemon),
+        _typesTab(pokemon),
+        _statsTab(),
+        _weaknessTab(),
+      ],
+    );
+  }
 }
