@@ -193,4 +193,18 @@ class _DetailPageState extends State<DetailPage> {
       ),
     );
   }
+
+  Widget _statsTab() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        children: const [
+          _StatRow(label: 'HP', value: 80, max: 100),
+          _StatRow(label: 'ATK', value: 82, max: 100),
+          _StatRow(label: 'DEF', value: 83, max: 100),
+          _StatRow(label: 'SPD', value: 60, max: 100),
+        ],
+      ),
+    );
+  }
 }
