@@ -207,4 +207,30 @@ class _DetailPageState extends State<DetailPage> {
       ),
     );
   }
+
+  Widget _weaknessTab() {
+    final weaknesses = ['Fire', 'Ice', 'Flying', 'Poison'];
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Wrap(
+        spacing: 12,
+        runSpacing: 12,
+        children: weaknesses.map((type) {
+          return Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            decoration: BoxDecoration(
+              color: Colors.red.shade100,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Text(
+              type,
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
 }
+
